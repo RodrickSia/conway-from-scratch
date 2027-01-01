@@ -16,7 +16,7 @@ void init_game_state(std::vector<std::vector<bool>> &game_state) {
         for (int j = 0; j < HEIGHT / PIXEL_SIZE; j++) {
             std::random_device rd;
             std::mt19937 gen(rd());
-            std::bernoulli_distribution dist(0.1);
+            std::bernoulli_distribution dist(0.4);
             bool cell_state = dist(gen);
             game_state[i][j] = cell_state;
         }
@@ -114,7 +114,7 @@ int main() {
     // glfwGetFramebufferSize(window, &WIDTH, &HEIGHT);
     glViewport(0, 0, WIDTH, HEIGHT);
 
-    double STEP_SECONDS = 0.1;
+    double STEP_SECONDS = 0.01;
     double last_update = glfwGetTime();
 
     init_game_state(CONWAY_STATE);
